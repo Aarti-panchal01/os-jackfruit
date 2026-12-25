@@ -1,5 +1,26 @@
 # Multi-Container Runtime — OS Jackfruit
 
+![Two containers started, listed, stopped and cleaned up](docs/run.png)
+
+Real output from December 2026, laid out as a picture. The memory monitor needs a kernel module, so memory limits are off here.
+
+## The story
+
+**Why I built it.** This was my operating systems mini project, built on the course's starter code. It asks what a container really is once you take Docker away.
+
+**What I learned**
+
+- A container is a normal process that is shown a smaller world, using `clone()` and namespaces
+- A supervisor has to collect finished processes, or they stay behind as zombies
+- Socket messages let separate commands talk to one running supervisor
+
+**With more time**
+
+- Load the kernel module on a full Linux machine and test the memory limits, which don't work under WSL
+- Give containers their own network
+
+**Where it stands.** Finished. I built and ran it again in December 2026, without admin rights, using `unshare`.
+
 ## 1. Team Information
 
 | Name          | SRN           |
